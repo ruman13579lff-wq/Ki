@@ -48,7 +48,7 @@ h2{font-size:23px;margin:0}.sub{color:var(--muted);margin-top:1px}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">⚡ Lucky Shop</div><div class="pill">▣ &nbsp;৳ <span id="topBalance">0</span></div><div style="font-size:26px;color:#1761dc">◎</div></header>
+<header class="top"><div class="brand">⚡ Lucky Shop</div><button class="pill" id="walletAddBtn" type="button" style="border:0;cursor:pointer">▣ &nbsp;৳ <span id="topBalance">0</span></button><div style="font-size:26px;color:#1761dc">◎</div></header>
 <section class="wallet"><div class="balance">৳ <span id="walletBalance">0</span></div><small>YASIN Wallet</small></section>
 <main class="wrap">
 <section id="homePage" class="page show">
@@ -90,7 +90,7 @@ h2{font-size:23px;margin:0}.sub{color:var(--muted);margin-top:1px}
  </div>
 </section>
 </main>
-<nav class="bottom"><span>⌂<br>Home</span><span>▣<br>My Orders</span><span class="plus">＋<br><small style="font-size:11px">Add Money</small></span><span>▤<br>My Codes</span><span>♙<br>My Account</span></nav>
+<nav class="bottom"><span>⌂<br>Home</span><span>▣<br>My Orders</span><button class="plus" id="plusAddBtn" type="button" style="border:5px solid white;cursor:pointer">＋<br><small style="font-size:11px">Add Money</small></button><span>▤<br>My Codes</span><span>♙<br>My Account</span></nav>
 <script>
 const amount=document.getElementById('amount');
 const quick=[...document.querySelectorAll('[data-amount]')];
@@ -103,6 +103,12 @@ function updateAmount(){
 amount.addEventListener('input',updateAmount);
 quick.forEach(b=>b.addEventListener('click',()=>{amount.value=b.dataset.amount;updateAmount()}));
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0)}
+function openAddMoney(){
+ showPage('homePage');
+ document.querySelector('#homePage .card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('walletAddBtn').addEventListener('click',openAddMoney);
+document.getElementById('plusAddBtn').addEventListener('click',openAddMoney);
 document.getElementById('nagadBtn').addEventListener('click',()=>{
  const n=Number(amount.value);
  if(!Number.isFinite(n)||n<1){alert('১ টাকা বা তার বেশি পরিমাণ লিখুন।');amount.focus();return}
